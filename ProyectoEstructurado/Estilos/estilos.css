@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+.stApp {
+    background-color: #F5F5F5;
+    font-family: 'Outfit', sans-serif;
+}
+
+.st-emotion-cache-1p1m4al {
+    background-color: #1565c0;
+}
+
+.st-emotion-cache-1v7mn5x {
+    color: white;
+}
+
+.main .block-container {
+    padding: 2rem;
+}
+
+h1, h2, h3 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+}
+
+.stButton > button {
+    background-color: #c62828;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.stButton > button:hover {
+    background-color: #b71c1c;
+    transform: scale(1.02);
+}
+
+.metric-card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 1.2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.metric-label {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+}
+
+.metric-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1a202c;
+}
+
+div[data-testid="stSidebarNav"] {
+    display: none;
+}
+
+section[data-testid="stSidebar"] {
+    background-color: #1565c0;
+}
+
+section[data-testid="stSidebar"] .st-emotion-cache-1v7mn5x {
+    color: white;
+}
+
+section[data-testid="stSidebar"] .st-emotion-cache-1gulkj5 {
+    color: white;
+}
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+}
+
+.stTabs [data-baseweb="tab"] {
+    border-radius: 8px 8px 0 0;
+    padding: 8px 20px;
+    font-weight: 500;
+}
+
+.stTabs [aria-selected="true"] {
+    background-color: #c62828;
+    color: white;
+}
+
+.stSelectbox > div > div {
+    border-radius: 8px;
+}
+
+div.stDataFrame {
+    border-radius: 8px;
+    overflow: hidden;
+}

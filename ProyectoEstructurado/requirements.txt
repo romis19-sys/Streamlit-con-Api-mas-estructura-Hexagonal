@@ -1,0 +1,7 @@
+streamlit
+requests
+pandas
+plotly
+numpy
+fpdf2
+matplotlib
