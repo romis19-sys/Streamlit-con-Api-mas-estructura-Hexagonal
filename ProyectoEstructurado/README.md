@@ -5,33 +5,6 @@
 
 Este proyecto ha sido refactorizado siguiendo los principios de **Arquitectura Hexagonal** (Puertos y Adaptadores).
 
----
-
-## Diagrama de Arquitectura
-
-```
-+---------------------------------------------------------------------+
-|                        UI (Streamlit)                               |
-|                    app.py - Solo presentacion                       |
-+-----------------------------+---------------------------------------+
-                              |  Llama a casos de uso
-+-----------------------------v---------------------------------------+
-|                    DOMINIO (consultar_y_analizar_salud.py)          |
-|              ObtenerDatosSaludYAnalizar - Orquestador               |
-+----------+---------------------+------------------+----------------+
-           |                     |                  |
-    ServicioEnfermedades   ServicioIA        PuertoEnfermedades
-           |                     |                  |
-+----------v--------+   +-------v-------+   +------v--------------+
-| DiseaseAdapter    |   | GroqAdapter   |   | AdaptadorSqlite     |
-| (disease.sh API)  |   | (IA/Llama 3)  |   | enfermedades       |
-+-------------------+   +---------------+   +---------------------+
-                                                     |
-                                              +------v--------------+
-                                              | SQLite (data_backup)|
-                                              +---------------------+
-```
-
 ### Flujo Normal
 ```
 Streamlit (UI) -> Caso de Uso -> DiseaseAdapter (disease.sh) -> Datos
@@ -142,7 +115,7 @@ O haciendo doble clic en `run_app.bat`.
 
 ---
 
-## Diseno y Estetica
+## Diseño y Estetica
 La aplicacion utiliza un esquema de colores claro con tonos medicos:
 - **Colores Primarios:** #c62828 (Rojo) y #1565c0 (Azul).
 - **Tipografia:** Outfit (Google Fonts).
