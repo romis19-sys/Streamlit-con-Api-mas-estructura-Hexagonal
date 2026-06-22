@@ -1,12 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
 
 .stApp {
-    background-color: #F5F5F5;
+    background-color: #F5FAFA;
     font-family: 'Outfit', sans-serif;
 }
 
 .st-emotion-cache-1p1m4al {
-    background-color: #1565c0;
+    background-color: #00897B;
 }
 
 .st-emotion-cache-1v7mn5x {
@@ -23,7 +23,7 @@ h1, h2, h3 {
 }
 
 .stButton > button {
-    background-color: #c62828;
+    background-color: #00897B;
     color: white;
     border: none;
     border-radius: 8px;
@@ -33,7 +33,7 @@ h1, h2, h3 {
 }
 
 .stButton > button:hover {
-    background-color: #b71c1c;
+    background-color: #00796B;
     transform: scale(1.02);
 }
 
@@ -41,14 +41,20 @@ h1, h2, h3 {
     background-color: white;
     border-radius: 12px;
     padding: 1.2rem;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    box-shadow: 0 2px 8px rgba(0, 137, 123, 0.1);
     text-align: center;
     margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.metric-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 137, 123, 0.15);
+    transform: translateY(-2px);
 }
 
 .metric-label {
     font-size: 0.85rem;
-    color: #666;
+    color: #546E7A;
     margin-bottom: 0.3rem;
     font-weight: 500;
 }
@@ -56,7 +62,7 @@ h1, h2, h3 {
 .metric-value {
     font-size: 1.8rem;
     font-weight: 700;
-    color: #1a202c;
+    color: #263238;
 }
 
 div[data-testid="stSidebarNav"] {
@@ -64,7 +70,8 @@ div[data-testid="stSidebarNav"] {
 }
 
 section[data-testid="stSidebar"] {
-    background-color: #1565c0;
+    background-color: #00695C;
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.1);
 }
 
 section[data-testid="stSidebar"] .st-emotion-cache-1v7mn5x {
@@ -86,7 +93,7 @@ section[data-testid="stSidebar"] .st-emotion-cache-1gulkj5 {
 }
 
 .stTabs [aria-selected="true"] {
-    background-color: #c62828;
+    background-color: #00897B;
     color: white;
 }
 

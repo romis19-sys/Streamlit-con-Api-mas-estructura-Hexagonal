@@ -35,7 +35,7 @@ ExamenFinal/
 │
 ├── Dominio/                         # CAPA DE DOMINIO (nucleo puro)
 │   ├── entidades.py                 # Dataclasses: Enfermedad, ResumenEnfermedad, Campania...
-│   ├── puertos.py                   # Puertos (ABCs): ServicioEnfermedades, ServicioIA...
+│   ├── puertos.py                   # Puertos (ABCs): ServicioEnfermedades...
 │   ├── excepciones.py               # Excepciones de dominio
 │   ├── estadisticas.py              # Calculos estadisticos
 │   └── consultar_y_analizar_salud.py # Caso de uso principal (orquestador)
@@ -45,8 +45,7 @@ ExamenFinal/
 │   │   └── interfaz_streamlit.py    # UI en Streamlit (adaptador de entrada)
 │   └── Secundarios/
 │       ├── Api/
-│       │   ├── disease_adaptador.py # Adaptador API disease.sh
-│       │   └── groq_adaptador.py    # Adaptador Groq (IA)
+│       │   └── disease_adaptador.py # Adaptador API disease.sh
 │       └── Persistencia/
 │           ├── adaptadores_sqlite.py # Adaptadores SQLite (enfermedades, historial, campanas)
 │           ├── mapeadores.py         # Mappers dominio <-> filas
@@ -56,10 +55,9 @@ ExamenFinal/
 │   └── contenedor.py                # Inyeccion de dependencias
 │
 ├── Estilos/
-│   └── estilos.css                  # Tema visual (rojo/azul)
+│   └── estilos.css                  # Tema visual (teal)
 │
 ├── Utilidades/
-│   └── generador_pdf.py             # Generacion de reportes PDF
 │
 └── .streamlit/
     └── config.toml                  # Configuracion tema Streamlit
@@ -75,8 +73,6 @@ ExamenFinal/
 - **Analisis Demografico:** Desglose de casos por sexo, rangos de edad y departamento.
 - **Monitoreo Geografico:** Alertas por departamento para identificar focos de infeccion.
 - **Metricas Clave:** Visualizacion rapida de casos totales, recuperados, fallecidos y casos activos.
-- **Recomendaciones IA:** Integracion con Groq (Llama 3) para recomendaciones inteligentes.
-- **Reportes PDF:** Generacion de diagnosticos y reportes estadisticos descargables.
 - **Gestion de Campanas:** CRUD de campanas de salud publica.
 
 ---
@@ -89,8 +85,6 @@ ExamenFinal/
 - **Requests**: Gestion de peticiones HTTP a APIs externas.
 - **NumPy**: Generacion de ruido y simulaciones matematicas.
 - **SQLite3**: Base de datos local para almacenamiento y consultas offline.
-- **fpdf2 + matplotlib**: Generacion de reportes PDF con graficos.
-- **Groq API**: Inteligencia artificial para recomendaciones de salud.
 
 ---
 
@@ -104,7 +98,6 @@ pip install -r requirements.txt
 ### 2. Configurar variables de entorno (opcional)
 ```bash
 cp .env.example .env
-# Editar .env y agregar CLAVE_API_GROQ para recomendaciones IA
 ```
 
 ### 3. Ejecutar la aplicacion
@@ -117,7 +110,7 @@ O haciendo doble clic en `run_app.bat`.
 
 ## Diseño y Estetica
 La aplicacion utiliza un esquema de colores claro con tonos medicos:
-- **Colores Primarios:** #c62828 (Rojo) y #1565c0 (Azul).
+- **Colores Primarios:** #00897B (Teal) y #00695C (Teal Oscuro).
 - **Tipografia:** Outfit (Google Fonts).
 - **Componentes:** Tarjetas de metricas personalizadas con sombra.
 

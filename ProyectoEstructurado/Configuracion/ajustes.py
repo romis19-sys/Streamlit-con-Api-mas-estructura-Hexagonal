@@ -1,7 +1,6 @@
 import os
 
 CLAVE_API_DISEASE = os.environ.get("CLAVE_API_DISEASE", "")
-CLAVE_API_GROQ = os.environ.get("CLAVE_API_GROQ", "")
 
 ENFERMEDADES = [
     "COVID-19", "Dengue", "Malaria", "Zika", "Chikungunya"

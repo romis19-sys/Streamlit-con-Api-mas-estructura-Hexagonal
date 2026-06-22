@@ -16,8 +16,8 @@ def inyectar_css_personalizado(ruta: str):
     except FileNotFoundError:
         st.markdown("""
             <style>
-                .stApp { background-color: #F5F5F5; }
-                .st-emotion-cache-1p1m4al { background-color: #1565c0; }
+                .stApp { background-color: #F5FAFA; }
+                .st-emotion-cache-1p1m4al { background-color: #00897B; }
                 .st-emotion-cache-1v7mn5x { color: white; }
                 .main .block-container { padding: 2rem; }
             </style>
@@ -47,8 +47,6 @@ class StreamlitUI:
             st.session_state.resultado = None
         if "enfermedad_actual" not in st.session_state:
             st.session_state.enfermedad_actual = self._enfermedades[0] if self._enfermedades else ""
-        if "chat_history" not in st.session_state:
-            st.session_state.chat_history = []
         if "campanas" not in st.session_state:
             st.session_state.campanas = pd.DataFrame(columns=[
                 "Nombre de Campana", "Departamento", "Enfermedad",
@@ -68,21 +66,21 @@ class StreamlitUI:
             st.markdown(f"""
                 <div class="metric-card">
                     <div class="metric-label">Recuperados</div>
-                    <div class="metric-value" style="color: #2e7d32;">{resumen.recuperados:,}</div>
+                    <div class="metric-value" style="color: #43A047;">{resumen.recuperados:,}</div>
                 </div>
             """, unsafe_allow_html=True)
         with cols[2]:
             st.markdown(f"""
                 <div class="metric-card">
                     <div class="metric-label">Fallecidos</div>
-                    <div class="metric-value" style="color: #c62828;">{resumen.fallecidos:,}</div>
+                    <div class="metric-value" style="color: #E53935;">{resumen.fallecidos:,}</div>
                 </div>
             """, unsafe_allow_html=True)
         with cols[3]:
             st.markdown(f"""
                 <div class="metric-card">
                     <div class="metric-label">Casos Activos</div>
-                    <div class="metric-value" style="color: #1565c0;">{resumen.activos:,}</div>
+                    <div class="metric-value" style="color: #1E88E5;">{resumen.activos:,}</div>
                 </div>
             """, unsafe_allow_html=True)
 
@@ -98,9 +96,9 @@ class StreamlitUI:
         } for r in resultado.historial[-90:]])
         df["Fecha"] = pd.to_datetime(df["Fecha"], errors="coerce")
         fig = go.Figure()
-        fig.add_trace(go.Scatter(x=df["Fecha"], y=df["Casos"], mode="lines", name="Casos", line=dict(color="#1565c0", width=2)))
-        fig.add_trace(go.Scatter(x=df["Fecha"], y=df["Recuperados"], mode="lines", name="Recuperados", line=dict(color="#2e7d32", width=2)))
-        fig.add_trace(go.Scatter(x=df["Fecha"], y=df["Fallecidos"], mode="lines", name="Fallecidos", line=dict(color="#c62828", width=2)))
+        fig.add_trace(go.Scatter(x=df["Fecha"], y=df["Casos"], mode="lines", name="Casos", line=dict(color="#00897B", width=2)))
+        fig.add_trace(go.Scatter(x=df["Fecha"], y=df["Recuperados"], mode="lines", name="Recuperados", line=dict(color="#43A047", width=2)))
+        fig.add_trace(go.Scatter(x=df["Fecha"], y=df["Fallecidos"], mode="lines", name="Fallecidos", line=dict(color="#E53935", width=2)))
         fig.update_layout(
             title="Tendencia de Casos (Ultimos 90 dias)",
             xaxis_title="Fecha", yaxis_title="Cantidad",
@@ -115,7 +113,7 @@ class StreamlitUI:
         df = pd.DataFrame(resultado.demograficos.genero)
         fig = px.pie(df, values="Casos", names="Sexo",
                      title="Distribucion por Genero",
-                     color_discrete_sequence=["#1565c0", "#e91e63"],
+                     color_discrete_sequence=["#00897B", "#E91E63"],
                      hole=0.4)
         fig.update_layout(height=300, margin=dict(l=10, r=10, t=30, b=10))
         st.plotly_chart(fig, use_container_width=True)
@@ -127,7 +125,7 @@ class StreamlitUI:
         fig = px.bar(df, x="Rango", y="Reportes",
                      title="Distribucion por Edad",
                      color="Reportes",
-                     color_continuous_scale="Blues",
+                     color_continuous_scale="Teal",
                      text_auto=".2s")
         fig.update_layout(height=300, margin=dict(l=10, r=10, t=30, b=10))
         st.plotly_chart(fig, use_container_width=True)
@@ -148,22 +146,94 @@ class StreamlitUI:
         if not resultado.estadisticas:
             return
         est = resultado.estadisticas
-        cols = st.columns(4)
-        with cols[0]:
-            st.metric("Media de Casos", f"{est.get('media_casos', 0):,.0f}")
-        with cols[1]:
-            st.metric("Mediana", f"{est.get('mediana_casos', 0):,}")
-        with cols[2]:
-            st.metric("Desviacion Estandar", f"{est.get('desviacion_estandar', 0):,.0f}")
-        with cols[3]:
-            st.metric("Tendencia", est.get("tendencia", "N/A"))
-        cols2 = st.columns(3)
-        with cols2[0]:
-            st.metric("Letalidad (%)", f"{est.get('letalidad', 0):.2f}%")
-        with cols2[1]:
-            st.metric("Tasa de Recuperacion", f"{est.get('tasa_recuperacion', 0):.2f}%")
-        with cols2[2]:
-            st.metric("Tasa de Mortalidad", f"{est.get('tasa_mortalidad', 0):.2f}%")
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+            fig = go.Figure()
+            fig.add_trace(go.Bar(
+                name="Metricas",
+                x=["Totales", "Media", "Mediana", "Desv. Estandar"],
+                y=[est.get("total_casos", 0), est.get("media_casos", 0),
+                   est.get("mediana_casos", 0), est.get("desviacion_estandar", 0)],
+                marker_color=["#00897B", "#00897B", "#1E88E5", "#546E7A"]
+            ))
+            fig.update_layout(
+                title="Metricas Descriptivas",
+                height=300, margin=dict(l=20, r=20, t=40, b=20),
+                template="plotly_white"
+            )
+            st.plotly_chart(fig, use_container_width=True)
+
+        with col2:
+            fig = go.Figure()
+            fig.add_trace(go.Bar(
+                name="Comparacion",
+                x=["Casos", "Recuperados", "Fallecidos"],
+                y=[est.get("total_casos", 0), est.get("total_recuperados", 0),
+                   est.get("total_fallecidos", 0)],
+                marker_color=["#00897B", "#43A047", "#E53935"]
+            ))
+            fig.update_layout(
+                title="Distribucion de Casos",
+                height=300, margin=dict(l=20, r=20, t=40, b=20),
+                template="plotly_white"
+            )
+            st.plotly_chart(fig, use_container_width=True)
+
+        col3, col4 = st.columns(2)
+
+        with col3:
+            fig = go.Figure(go.Indicator(
+                mode="gauge+number",
+                value=est.get("letalidad", 0),
+                title={"text": "Letalidad (%)"},
+                gauge={
+                    "axis": {"range": [0, 20]},
+                    "bar": {"color": "#E53935"},
+                    "steps": [
+                        {"range": [0, 3], "color": "#E8F5E9"},
+                        {"range": [3, 5], "color": "#FFF3E0"},
+                        {"range": [5, 20], "color": "#FFEBEE"},
+                    ],
+                    "threshold": {
+                        "line": {"color": "#E53935", "width": 4},
+                        "thickness": 0.75, "value": est.get("letalidad", 0)
+                    }
+                }
+            ))
+            fig.update_layout(height=250, margin=dict(l=20, r=20, t=30, b=10))
+            st.plotly_chart(fig, use_container_width=True)
+
+        with col4:
+            fig = go.Figure(go.Indicator(
+                mode="gauge+number",
+                value=est.get("tasa_recuperacion", 0),
+                title={"text": "Recuperacion (%)"},
+                gauge={
+                    "axis": {"range": [0, 100]},
+                    "bar": {"color": "#43A047"},
+                    "steps": [
+                        {"range": [0, 60], "color": "#FFEBEE"},
+                        {"range": [60, 80], "color": "#FFF3E0"},
+                        {"range": [80, 100], "color": "#E8F5E9"},
+                    ],
+                    "threshold": {
+                        "line": {"color": "#43A047", "width": 4},
+                        "thickness": 0.75, "value": est.get("tasa_recuperacion", 0)
+                    }
+                }
+            ))
+            fig.update_layout(height=250, margin=dict(l=20, r=20, t=30, b=10))
+            st.plotly_chart(fig, use_container_width=True)
+
+        tendencia = est.get("tendencia", "N/A")
+        if tendencia == "En aumento":
+            st.error(f"Tendencia: {tendencia} — Se requieren medidas urgentes")
+        elif tendencia == "En descenso":
+            st.success(f"Tendencia: {tendencia} — Las medidas estan funcionando")
+        else:
+            st.info(f"Tendencia: {tendencia}")
 
     def _panel_lateral_analisis(self, resultado: ResultadoConsulta):
         st.markdown("## Analisis Actual")
@@ -241,46 +311,8 @@ class StreamlitUI:
             st.markdown("---")
             self._panel_lateral_analisis(resultado) if resultado else None
 
-            st.markdown("### Chat con Experto IA")
-            for msg in st.session_state.chat_history[-6:]:
-                st.markdown(f"**{msg['rol']}:** {msg['contenido']}")
-
-            chat_input = st.text_input("Pregunte sobre la enfermedad:", key="chat_input")
-            if chat_input:
-                contexto = ""
-                if resultado and resultado.resumen:
-                    contexto = f"Casos: {resultado.resumen.casos}, Recuperados: {resultado.resumen.recuperados}, Fallecidos: {resultado.resumen.fallecidos}"
-                st.session_state.chat_history.append({"rol": "Usuario", "contenido": chat_input})
-                respuesta = self._caso_uso.chatear_con_ia(
-                    st.session_state.enfermedad_actual, chat_input, contexto
-                )
-                st.session_state.chat_history.append({"rol": "Experto", "contenido": respuesta})
-                st.rerun()
-
-            if st.button("Descargar Reporte PDF"):
-                try:
-                    from Utilidades.generador_pdf import generar_pdf_diagnostico, generar_pdf_estadistico
-                    if resultado:
-                        pdf_bytes = generar_pdf_diagnostico(resultado)
-                        st.download_button(
-                            "Descargar Diagnostico",
-                            data=pdf_bytes,
-                            file_name=f"diagnostico_{resultado.enfermedad}.pdf",
-                            mime="application/pdf"
-                        )
-                        if resultado.estadisticas:
-                            pdf_est = generar_pdf_estadistico(resultado)
-                            st.download_button(
-                                "Descargar Estadisticas",
-                                data=pdf_est,
-                                file_name=f"estadisticas_{resultado.enfermedad}.pdf",
-                                mime="application/pdf"
-                            )
-                except Exception as e:
-                    st.error(f"Error generando PDF: {e}")
-
     def _tab_gestion_campanas(self):
-        st.markdown("# Gestion de Campanas de Salud")
+        st.markdown("# Gestion de Campañas de Salud")
         col1, col2 = st.columns([2, 1])
 
         with col2:
@@ -322,7 +354,7 @@ class StreamlitUI:
                             st.error(str(e))
 
         with col1:
-            st.markdown("### Campanas Registradas")
+            st.markdown("### Campañas Registradas")
             if self._puerto_campanias:
                 try:
                     campanas = self._puerto_campanias.listar_campanas()
@@ -361,7 +393,7 @@ class StreamlitUI:
                             st.success(f"Campana '{campana_eliminar}' eliminada")
                             st.rerun()
             else:
-                st.info("No hay campanas registradas.")
+                st.info("No hay campañas registradas.")
 
     def _tab_informes(self):
         st.markdown("# Informes Dinamicos")
@@ -385,7 +417,7 @@ class StreamlitUI:
             st.info("Seleccione una enfermedad en el Dashboard y haga clic en 'Analizar' para generar informes.")
 
     def ejecutar(self):
-        tab1, tab2, tab3 = st.tabs(["Dashboard Principal", "Gestion de Campanas", "Informes Dinamicos"])
+        tab1, tab2, tab3 = st.tabs(["Dashboard Principal", "Gestion de Campañas", "Informes Dinamicos"])
         with tab1:
             self._tab_dashboard()
         with tab2:

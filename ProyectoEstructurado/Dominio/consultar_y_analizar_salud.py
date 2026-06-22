@@ -1,6 +1,6 @@
-from typing import List, Optional
+from typing import List
 from .entidades import ResumenEnfermedad, RegistroHistorico, DatosDemograficos, ResultadoConsulta
-from .puertos import ServicioEnfermedades, ServicioIA, PuertoEnfermedades, PuertoHistorial, ConsultaHistorial
+from .puertos import ServicioEnfermedades, PuertoEnfermedades, PuertoHistorial, ConsultaHistorial
 from .excepciones import ApiCaidaError, DatosNoEncontradosError
 from .estadisticas import calcular_estadisticas
 from Configuracion.ajustes import CONSEJOS_PREVENCION
@@ -9,12 +9,10 @@ class ObtenerDatosSaludYAnalizar:
     def __init__(
         self,
         servicio_enfermedades: ServicioEnfermedades,
-        servicio_ia: Optional[ServicioIA],
         puerto_enfermedades: PuertoEnfermedades,
         puerto_historial: PuertoHistorial,
     ):
         self._servicio_enfermedades = servicio_enfermedades
-        self._servicio_ia = servicio_ia
         self._puerto_enfermedades = puerto_enfermedades
         self._puerto_historial = puerto_historial
 
@@ -64,12 +62,6 @@ class ObtenerDatosSaludYAnalizar:
         if resumen:
             recomendacion_ia = self._generar_recomendacion_local(enfermedad, resumen)
 
-            if online and self._servicio_ia:
-                try:
-                    recomendacion_ia = self._servicio_ia.generar_recomendacion(enfermedad, resumen)
-                except Exception:
-                    pass
-
         estadisticas = calcular_estadisticas(historial) if historial else {}
 
         if resumen:
@@ -98,8 +90,3 @@ class ObtenerDatosSaludYAnalizar:
 
     def obtener_lista_enfermedades(self) -> List[str]:
         return self._servicio_enfermedades.obtener_lista_enfermedades()
-
-    def chatear_con_ia(self, enfermedad: str, mensaje: str, contexto: str) -> str:
-        if self._servicio_ia:
-            return self._servicio_ia.chat(enfermedad, mensaje, contexto)
-        return "El asistente IA no esta disponible en modo offline."

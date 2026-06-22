@@ -19,15 +19,6 @@ class ServicioEnfermedades(ABC):
     def obtener_consejos_prevencion(self, enfermedad: str) -> str:
         ...
 
-class ServicioIA(ABC):
-    @abstractmethod
-    def generar_recomendacion(self, enfermedad: str, resumen: ResumenEnfermedad) -> str:
-        ...
-
-    @abstractmethod
-    def chat(self, enfermedad: str, mensaje: str, contexto: str) -> str:
-        ...
-
 class PuertoEnfermedades(ABC):
     @abstractmethod
     def guardar_datos(self, enfermedad: str, resumen: ResumenEnfermedad, historial: List[RegistroHistorico]) -> None:
