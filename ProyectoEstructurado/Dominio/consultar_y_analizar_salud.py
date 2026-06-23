@@ -1,11 +1,11 @@
 from typing import List
 from .entidades import ResumenEnfermedad, RegistroHistorico, DatosDemograficos, ResultadoConsulta
-from .puertos import ServicioEnfermedades, PuertoEnfermedades, PuertoHistorial, ConsultaHistorial
+from .puertos import ServicioEnfermedades, PuertoEnfermedades, PuertoHistorial, ConsultaHistorial, ConsultarSalud
 from .excepciones import ApiCaidaError, DatosNoEncontradosError
 from .estadisticas import calcular_estadisticas
 from Configuracion.ajustes import CONSEJOS_PREVENCION
 
-class ObtenerDatosSaludYAnalizar:
+class ObtenerDatosSaludYAnalizar(ConsultarSalud):
     def __init__(
         self,
         servicio_enfermedades: ServicioEnfermedades,

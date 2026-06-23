@@ -50,35 +50,6 @@ class PuertoCampanias(ABC):
     def eliminar_campana(self, nombre: str) -> None:
         ...
 
-class RepositorioSalud(ABC):
-    @abstractmethod
-    def obtener_lista_enfermedades(self) -> List[str]:
-        ...
-
-    @abstractmethod
-    def obtener_datos(self, enfermedad: str) -> Tuple[Optional[ResumenEnfermedad], List[RegistroHistorico]]:
-        ...
-
-    @abstractmethod
-    def obtener_estadisticas_demograficas(self, enfermedad: str, casos_totales: int) -> DatosDemograficos:
-        ...
-
-    @abstractmethod
-    def obtener_consejos_prevencion(self, enfermedad: str) -> str:
-        ...
-
-    @abstractmethod
-    def listar_campanas(self) -> List[Campania]:
-        ...
-
-    @abstractmethod
-    def registrar_campana(self, campania: Campania) -> None:
-        ...
-
-    @abstractmethod
-    def eliminar_campana(self, nombre: str) -> None:
-        ...
-
 class ConsultarSalud(ABC):
     @abstractmethod
     def ejecutar(self, enfermedad: str) -> ResultadoConsulta:
