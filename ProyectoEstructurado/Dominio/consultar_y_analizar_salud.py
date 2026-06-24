@@ -1,9 +1,11 @@
 from typing import List
 from .entidades import ResumenEnfermedad, RegistroHistorico, DatosDemograficos, ResultadoConsulta
-from .puertos import ServicioEnfermedades, PuertoEnfermedades, PuertoHistorial, ConsultaHistorial, ConsultarSalud
+from .puertos import ServicioEnfermedades, PuertoEnfermedades, PuertoHistorial, ConsultaHistorial, ConsultarSalud, ServicioRecomendaciones
 from .excepciones import ApiCaidaError, DatosNoEncontradosError
 from .estadisticas import calcular_estadisticas
 from Configuracion.ajustes import CONSEJOS_PREVENCION
+from Utilidades.conexion import hay_internet
+
 
 class ObtenerDatosSaludYAnalizar(ConsultarSalud):
     def __init__(
@@ -11,28 +13,15 @@ class ObtenerDatosSaludYAnalizar(ConsultarSalud):
         servicio_enfermedades: ServicioEnfermedades,
         puerto_enfermedades: PuertoEnfermedades,
         puerto_historial: PuertoHistorial,
+        servicio_recomendaciones: ServicioRecomendaciones,
     ):
         self._servicio_enfermedades = servicio_enfermedades
         self._puerto_enfermedades = puerto_enfermedades
         self._puerto_historial = puerto_historial
-
-    def _hay_internet(self) -> bool:
-        import socket
-        try:
-            socket.create_connection(("1.1.1.1", 80), timeout=3)
-            return True
-        except OSError:
-            return False
-
-    def _generar_recomendacion_local(self, enfermedad: str, resumen: ResumenEnfermedad) -> str:
-        if resumen.activos > 10000:
-            return f"ALERTA: {enfermedad} tiene {resumen.activos} casos activos. Se recomienda intensificar campañas de prevencion y realizar jornadas de fumigacion o vacunacion masiva."
-        if resumen.fallecidos > 0 and (resumen.fallecidos / resumen.casos * 100) > 5:
-            return f"ATENCION: La tasa de letalidad de {enfermedad} es elevada. Fortalecer la atencion hospitalaria y el seguimiento de casos."
-        return f"{enfermedad} se mantiene bajo control. Continuar con las medidas de prevencion establecidas."
+        self._servicio_recomendaciones = servicio_recomendaciones
 
     def ejecutar(self, enfermedad: str) -> ResultadoConsulta:
-        online = self._hay_internet()
+        online = hay_internet()
         modo_offline = False
         resumen = None
         historial = []
@@ -60,7 +49,7 @@ class ObtenerDatosSaludYAnalizar(ConsultarSalud):
                 demograficos = self._servicio_enfermedades.obtener_estadisticas_demograficas(enfermedad, resumen.casos if resumen else 0)
 
         if resumen:
-            recomendacion_ia = self._generar_recomendacion_local(enfermedad, resumen)
+            recomendacion_ia = self._servicio_recomendaciones.generar(enfermedad, resumen)
 
         estadisticas = calcular_estadisticas(historial) if historial else {}
 

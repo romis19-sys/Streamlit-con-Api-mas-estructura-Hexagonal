@@ -4,10 +4,11 @@ import plotly.express as px
 import plotly.graph_objects as go
 from datetime import datetime
 from typing import List, Optional
-from Dominio.entidades import ResultadoConsulta, Campania, ResumenEnfermedad
+from Dominio.entidades import ResultadoConsulta, Campania, ResumenEnfermedad, KPI
 from Dominio.puertos import PuertoCampanias
 from Dominio.excepciones import CampaniaInvalidaError
 from Dominio.consultar_y_analizar_salud import ObtenerDatosSaludYAnalizar
+from Utilidades.conexion import hay_internet
 
 def inyectar_css_personalizado(ruta: str):
     try:
@@ -22,14 +23,6 @@ def inyectar_css_personalizado(ruta: str):
                 .main .block-container { padding: 2rem; }
             </style>
         """, unsafe_allow_html=True)
-
-def _hay_internet() -> bool:
-    import socket
-    try:
-        socket.create_connection(("1.1.1.1", 80), timeout=3)
-        return True
-    except OSError:
-        return False
 
 class StreamlitUI:
     def __init__(
@@ -54,35 +47,22 @@ class StreamlitUI:
             ])
 
     def _mostrar_kpis(self, resumen: ResumenEnfermedad):
+        kpis = [
+            KPI(nombre="Casos Totales", valor=f"{resumen.casos:,}", color=(0, 137, 123)),
+            KPI(nombre="Recuperados", valor=f"{resumen.recuperados:,}", color=(67, 160, 71)),
+            KPI(nombre="Fallecidos", valor=f"{resumen.fallecidos:,}", color=(229, 57, 53)),
+            KPI(nombre="Casos Activos", valor=f"{resumen.activos:,}", color=(30, 136, 229)),
+        ]
         cols = st.columns(4)
-        with cols[0]:
-            st.markdown(f"""
-                <div class="metric-card">
-                    <div class="metric-label">Casos Totales</div>
-                    <div class="metric-value">{resumen.casos:,}</div>
-                </div>
-            """, unsafe_allow_html=True)
-        with cols[1]:
-            st.markdown(f"""
-                <div class="metric-card">
-                    <div class="metric-label">Recuperados</div>
-                    <div class="metric-value" style="color: #43A047;">{resumen.recuperados:,}</div>
-                </div>
-            """, unsafe_allow_html=True)
-        with cols[2]:
-            st.markdown(f"""
-                <div class="metric-card">
-                    <div class="metric-label">Fallecidos</div>
-                    <div class="metric-value" style="color: #E53935;">{resumen.fallecidos:,}</div>
-                </div>
-            """, unsafe_allow_html=True)
-        with cols[3]:
-            st.markdown(f"""
-                <div class="metric-card">
-                    <div class="metric-label">Casos Activos</div>
-                    <div class="metric-value" style="color: #1E88E5;">{resumen.activos:,}</div>
-                </div>
-            """, unsafe_allow_html=True)
+        for col, kpi in zip(cols, kpis):
+            with col:
+                estilo = f"color: rgb{kpi.color};" if kpi.color else ""
+                st.markdown(f"""
+                    <div class="metric-card">
+                        <div class="metric-label">{kpi.nombre}</div>
+                        <div class="metric-value" style="{estilo}">{kpi.valor}</div>
+                    </div>
+                """, unsafe_allow_html=True)
 
     def _graficar_tendencia_casos(self, resultado: ResultadoConsulta):
         if not resultado.historial:

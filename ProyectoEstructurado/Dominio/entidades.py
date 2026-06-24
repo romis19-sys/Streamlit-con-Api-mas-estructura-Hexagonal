@@ -1,5 +1,13 @@
 from dataclasses import dataclass
-from typing import List, Optional
+from typing import List, Optional, Tuple
+
+KPI_TUPLE = Tuple[str, str, Tuple[int, int, int]]
+
+@dataclass
+class KPI:
+    nombre: str
+    valor: str
+    color: Tuple[int, int, int]
 
 @dataclass
 class Enfermedad:

@@ -50,6 +50,16 @@ class PuertoCampanias(ABC):
     def eliminar_campana(self, nombre: str) -> None:
         ...
 
+class ServicioRecomendaciones(ABC):
+    @abstractmethod
+    def generar(self, enfermedad: str, resumen: ResumenEnfermedad) -> str:
+        ...
+
+class ProveedorDatosSimulados(ABC):
+    @abstractmethod
+    def generar(self, enfermedad: str) -> Tuple[Optional[ResumenEnfermedad], List[RegistroHistorico]]:
+        ...
+
 class ConsultarSalud(ABC):
     @abstractmethod
     def ejecutar(self, enfermedad: str) -> ResultadoConsulta:
