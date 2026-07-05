@@ -2,6 +2,12 @@ from abc import ABC, abstractmethod
 from typing import List, Tuple, Optional
 from .entidades import ResumenEnfermedad, RegistroHistorico, DatosDemograficos, Campania, ConsultaHistorial, ResultadoConsulta
 
+class PuertoUI(ABC):
+    @abstractmethod
+    def ejecutar(self) -> None:
+        ...
+
+
 class ServicioEnfermedades(ABC):
     @abstractmethod
     def obtener_lista_enfermedades(self) -> List[str]:
@@ -60,7 +66,17 @@ class ProveedorDatosSimulados(ABC):
     def generar(self, enfermedad: str) -> Tuple[Optional[ResumenEnfermedad], List[RegistroHistorico]]:
         ...
 
+class ConectividadPort(ABC):
+    @abstractmethod
+    def hay_internet(self) -> bool:
+        ...
+
+
 class ConsultarSalud(ABC):
     @abstractmethod
     def ejecutar(self, enfermedad: str) -> ResultadoConsulta:
+        ...
+
+    @abstractmethod
+    def obtener_lista_enfermedades(self) -> List[str]:
         ...

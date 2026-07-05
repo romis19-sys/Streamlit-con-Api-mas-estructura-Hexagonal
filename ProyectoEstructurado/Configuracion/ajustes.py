@@ -20,6 +20,18 @@ UMBRALES_SALUD = {
     "brote_rapido": 20.0
 }
 
+RUTA_BASE_DATOS = os.environ.get("RUTA_BASE_DATOS", "data_backup.db")
+
+ESTRATEGIA_FALLBACK = ["online", "sqlite", "simulacion"]
+
+PROPORCIONES_EDAD_POR_ENFERMEDAD = {
+    "Dengue": [0.45, 0.30, 0.15, 0.10],
+}
+
+PROPORCIONES_EDAD_DEFAULT = [0.15, 0.45, 0.30, 0.10]
+
+RANGOS_EDAD = ["0-18", "19-40", "41-60", "60+"]
+
 CONSEJOS_PREVENCION = {
     "COVID-19": "Lavate las manos frecuentemente, usa mascarilla en espacios cerrados y mantene el esquema de vacunacion al dia.",
     "Dengue": "Elimina criaderos de mosquitos en recipientes con agua, usa repelente y mosquiteros en zonas de alto riesgo.",

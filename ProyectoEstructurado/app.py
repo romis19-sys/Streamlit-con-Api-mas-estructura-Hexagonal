@@ -1,4 +1,4 @@
-﻿import streamlit as st
+import streamlit as st
 from Ensamblaje.contenedor import crear_aplicacion
 from Adaptadores.Primarios.interfaz_streamlit import inyectar_css_personalizado
 
